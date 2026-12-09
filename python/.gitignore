@@ -1,0 +1,5 @@
+# Build output (pip wheel, python -m build) and bytecode.
+build/
+dist/
+*.egg-info/
+__pycache__/

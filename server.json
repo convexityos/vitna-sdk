@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "ai.vitna/vitna",
+  "title": "Vitna AI Intelligence, Search & Web MCP",
+  "description": "Keyless Witness AI pricing, compliance terms, stack decisions, and cryptographic citations at vitna.ai/api/v1/mcp, plus bearer-authenticated Web API, Search, and official regulatory data tools at web.vitna.ai/v1/mcp.",
+  "version": "0.3.0",
+  "websiteUrl": "https://vitna.ai/mcp",
+  "repository": {
+    "url": "https://github.com/convexityos/vitna-sdk",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vitna.ai/api/v1/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://web.vitna.ai/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer vitna_key_... (org key) or Bearer vitna_web_... (Web API key)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

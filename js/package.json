@@ -1,0 +1,64 @@
+{
+  "name": "vitna-web",
+  "version": "0.3.0",
+  "description": "Official zero-dependency JavaScript/TypeScript SDK for Vitna: Web APIs, Search, Unblocker, signed AI infrastructure intelligence, and drop-in agent framework tools (Vercel AI SDK, OpenAI, Anthropic, MCP).",
+  "license": "Apache-2.0",
+  "homepage": "https://vitna.ai/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/convexityos/vitna-sdk.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/convexityos/vitna-sdk/issues"
+  },
+  "keywords": [
+    "vitna",
+    "ai",
+    "agents",
+    "web-scraping",
+    "search",
+    "unblocker",
+    "browser",
+    "cdp",
+    "mcp",
+    "vercel-ai",
+    "openai",
+    "anthropic",
+    "llm-pricing"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
+    },
+    "./tools": {
+      "types": "./tools.d.mts",
+      "default": "./tools.mjs"
+    },
+    "./speculate": {
+      "types": "./index.d.mts",
+      "default": "./speculate.mjs"
+    }
+  },
+  "main": "./index.mjs",
+  "types": "./index.d.mts",
+  "files": [
+    "index.mjs",
+    "index.d.mts",
+    "tools.mjs",
+    "tools.d.mts",
+    "answer.mjs",
+    "grounding.mjs",
+    "speculate.mjs",
+    "README.md"
+  ],
+  "sideEffects": false
+}
