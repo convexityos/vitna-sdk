@@ -1,0 +1,78 @@
+name: Release vitna-web to PyPI
+
+# Publishes `python/` (`vitna-web`) to PyPI via OIDC Trusted Publishing.
+#
+# Configure Trusted Publishing at https://pypi.org/manage/project/vitna-web/settings/publishing/:
+#   Owner:            convexityos
+#   Repository name:  vitna-sdk
+#   Workflow name:    release-pypi.yml
+#   Environment name: (leave blank)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test, and validate Python wheel and sdist
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches python/pyproject.toml version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tagged="${GITHUB_REF_NAME#v}"
+          declared="$(python -c 'import tomllib; print(tomllib.load(open("python/pyproject.toml", "rb"))["project"]["version"])')"
+          if [ "$tagged" != "$declared" ]; then
+            echo "Tag $tagged disagrees with python/pyproject.toml $declared" >&2
+            exit 1
+          fi
+
+      - name: Run Python SDK tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Install build and validation tools
+        run: python -m pip install --upgrade pip build twine
+
+      - name: Build sdist and wheel
+        run: python -m build python --outdir dist-pypi
+
+      - name: Check distribution metadata with twine
+        run: twine check --strict dist-pypi/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitna-web-pypi-dist
+          path: dist-pypi/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish vitna-web to PyPI via OIDC
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vitna-web-pypi-dist
+          path: dist-pypi
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist-pypi/
+          skip-existing: true
