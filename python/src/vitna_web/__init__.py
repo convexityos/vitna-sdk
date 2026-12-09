@@ -103,4 +103,4 @@ __all__ = [
     "to_openai_tools",
     "verify_answer",
 ]
-__version__ = "0.3.0"
+__version__ = "0.3.1"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vitna-web"
-version = "0.3.0"
+version = "0.3.1"
 description = "Official zero-dependency Python SDK for Vitna: Web APIs, Search, Unblocker, signed AI infrastructure intelligence, and drop-in agent framework tools (OpenAI, Anthropic, LangChain, CrewAI, MCP)."
 readme = "README.md"
 license = { text = "Apache-2.0" }

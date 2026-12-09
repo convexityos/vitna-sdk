@@ -47,7 +47,7 @@ class _MockHandler(BaseHTTPRequestHandler):
 
 class TestVitnaPythonSdk(unittest.TestCase):
     def test_version_and_defaults(self) -> None:
-        self.assertEqual(vitna_web.__version__, "0.3.0")
+        self.assertEqual(vitna_web.__version__, "0.3.1")
         self.assertEqual(DEFAULT_BASE_URL, "https://web.vitna.ai")
         self.assertEqual(DEFAULT_INTELLIGENCE_URL, "https://vitna.ai")
         suite = create_vitna(api_key="vitna_key_test")

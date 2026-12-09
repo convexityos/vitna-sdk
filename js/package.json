@@ -1,12 +1,12 @@
 {
   "name": "vitna-web",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Official zero-dependency JavaScript/TypeScript SDK for Vitna: Web APIs, Search, Unblocker, signed AI infrastructure intelligence, and drop-in agent framework tools (Vercel AI SDK, OpenAI, Anthropic, MCP).",
   "license": "Apache-2.0",
   "homepage": "https://vitna.ai/developers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/convexityos/vitna-sdk.git",
+    "url": "git+https://github.com/convexityos/vitna-sdk.git",
     "directory": "js"
   },
   "bugs": {
@@ -58,7 +58,8 @@
     "answer.mjs",
     "grounding.mjs",
     "speculate.mjs",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false
 }

@@ -3,7 +3,7 @@
   "name": "ai.vitna/vitna",
   "title": "Vitna AI Intelligence, Search & Web MCP",
   "description": "Keyless Witness AI pricing, compliance terms, stack decisions, and cryptographic citations at vitna.ai/api/v1/mcp, plus bearer-authenticated Web API, Search, and official regulatory data tools at web.vitna.ai/v1/mcp.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "websiteUrl": "https://vitna.ai/mcp",
   "repository": {
     "url": "https://github.com/convexityos/vitna-sdk",
